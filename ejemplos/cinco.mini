@@ -1,0 +1,38 @@
+print("while");
+var w : int = 0;
+while (w < 2) {
+    print(w);
+    w = w + 1;
+}
+
+print("for");
+for (var i : int = 3; i < 5; i = i + 1) {
+    print(i);
+}
+
+print("do-while");
+var d : int = 5;
+do {
+    print(d);
+    d = d + 1;
+} while (d < 5);
+
+print("repeat-until");
+var r : int = 0;
+repeat {
+    r = r + 1;
+    print(r);
+} until (r == 2);
+
+print("switch");
+var dia : int = 2;
+switch (dia) {
+    case 1:
+        print("Lunes");
+        break;
+    case 2:
+        print("Martes");
+        break;
+    default:
+        print("Otro día");
+}

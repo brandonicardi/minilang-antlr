@@ -1,0 +1,11 @@
+// Editá la nota y volvé a ejecutar para recorrer la otra rama.
+var nota : real = 5 + 2 * 1.25;
+var asistencia : bool = true;
+var minimo : int = 6;
+
+if (nota >= minimo && asistencia) {
+    print("Aprobado");
+    print(nota);
+} else {
+    print("Desaprobado");
+}

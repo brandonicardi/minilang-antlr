@@ -1,0 +1,3 @@
+var nota : int = 7;
+nota = "siete";
+print(nota);
