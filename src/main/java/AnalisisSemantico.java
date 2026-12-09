@@ -35,14 +35,14 @@ final class AnalisisSemantico extends MiniLangBaseVisitor<Tipo> {
     }
 
     @Override
-    public Tipo visitMientras(MiniLangParser.MientrasContext nodo) {
+    public Tipo visitWhile(MiniLangParser.WhileContext nodo) {
         exigirCondicion(nodo.expr(), "while");
         visit(nodo.bloque());
         return null;
     }
 
     @Override
-    public Tipo visitPara(MiniLangParser.ParaContext nodo) {
+    public Tipo visitFor(MiniLangParser.ForContext nodo) {
         tipos.abrirBloque();
         try {
             visit(nodo.declararVariable());
@@ -56,21 +56,21 @@ final class AnalisisSemantico extends MiniLangBaseVisitor<Tipo> {
     }
 
     @Override
-    public Tipo visitHacerMientras(MiniLangParser.HacerMientrasContext nodo) {
+    public Tipo visitDoWhile(MiniLangParser.DoWhileContext nodo) {
         visit(nodo.bloque());
         exigirCondicion(nodo.expr(), "do-while");
         return null;
     }
 
     @Override
-    public Tipo visitRepetirHasta(MiniLangParser.RepetirHastaContext nodo) {
+    public Tipo visitRepeatUntil(MiniLangParser.RepeatUntilContext nodo) {
         visit(nodo.bloque());
         exigirCondicion(nodo.expr(), "repeat-until");
         return null;
     }
 
     @Override
-    public Tipo visitSeleccion(MiniLangParser.SeleccionContext nodo) {
+    public Tipo visitSwitch(MiniLangParser.SwitchContext nodo) {
         Tipo selector = visit(nodo.expr());
         Set<Object> etiquetas = new HashSet<>();
         for (var caso : nodo.caso()) {

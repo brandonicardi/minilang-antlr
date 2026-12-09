@@ -42,7 +42,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitMientras(MiniLangParser.MientrasContext nodo) {
+    public Object visitWhile(MiniLangParser.WhileContext nodo) {
         // Si arranca en falso, el cuerpo hace cero vueltas.
         while ((Boolean) visit(nodo.expr())) {
             visit(nodo.bloque());
@@ -51,7 +51,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitPara(MiniLangParser.ParaContext nodo) {
+    public Object visitFor(MiniLangParser.ForContext nodo) {
         valores.abrirBloque();
         try {
             visit(nodo.declararVariable());
@@ -66,7 +66,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitHacerMientras(MiniLangParser.HacerMientrasContext nodo) {
+    public Object visitDoWhile(MiniLangParser.DoWhileContext nodo) {
         do {
             visit(nodo.bloque());
         } while ((Boolean) visit(nodo.expr()));
@@ -74,7 +74,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitRepetirHasta(MiniLangParser.RepetirHastaContext nodo) {
+    public Object visitRepeatUntil(MiniLangParser.RepeatUntilContext nodo) {
         // En repeat-until, cuando la condición da true se corta.
         do {
             visit(nodo.bloque());
@@ -83,7 +83,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
     }
 
     @Override
-    public Object visitSeleccion(MiniLangParser.SeleccionContext nodo) {
+    public Object visitSwitch(MiniLangParser.SwitchContext nodo) {
         // Evalúo el selector una vez y ejecuto el primer caso que coincide.
         Object selector = Literales.claveComparacion(visit(nodo.expr()));
         for (var caso : nodo.caso()) {

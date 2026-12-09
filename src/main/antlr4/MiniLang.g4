@@ -8,11 +8,11 @@ sentencia
     | asignarVariable ';'                        # SentenciaAsignacion
     | 'print' '(' expr ')' ';'                     # Salida
     | 'if' '(' expr ')' bloque 'else' bloque        # Condicional
-    | 'while' '(' expr ')' bloque                   # Mientras
-    | 'for' '(' declararVariable ';' expr ';' asignarVariable ')' bloque # Para
-    | 'do' bloque 'while' '(' expr ')' ';'           # HacerMientras
-    | 'repeat' bloque 'until' '(' expr ')' ';'        # RepetirHasta
-    | 'switch' '(' expr ')' '{' caso+ porDefecto? '}' # Seleccion
+    | 'while' '(' expr ')' bloque                   # While
+    | 'for' '(' declararVariable ';' expr ';' asignarVariable ')' bloque # For
+    | 'do' bloque 'while' '(' expr ')' ';'           # DoWhile
+    | 'repeat' bloque 'until' '(' expr ')' ';'        # RepeatUntil
+    | 'switch' '(' expr ')' '{' caso+ porDefecto? '}' # Switch
     ;
 
 declararVariable : 'var' ID ':' tipo '=' expr ;
