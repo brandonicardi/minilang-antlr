@@ -3,6 +3,7 @@ import java.util.Set;
 import org.antlr.v4.runtime.Token;
 
 final class AnalisisSemantico extends MiniLangBaseVisitor<Tipo> {
+    // Acá guardo qué tipo tiene cada variable.
     private final TablaAmbitos<Tipo> tipos = new TablaAmbitos<>();
 
     @Override
@@ -27,6 +28,7 @@ final class AnalisisSemantico extends MiniLangBaseVisitor<Tipo> {
     @Override
     public Tipo visitCondicional(MiniLangParser.CondicionalContext nodo) {
         exigirCondicion(nodo.expr(), "if");
+        // Reviso las dos ramas aunque después se ejecute una sola.
         visit(nodo.bloque(0));
         visit(nodo.bloque(1));
         return null;

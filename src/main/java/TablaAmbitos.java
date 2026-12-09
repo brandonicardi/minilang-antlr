@@ -27,6 +27,7 @@ final class TablaAmbitos<T> {
     }
 
     T buscar(String nombre) {
+        // Busco de adentro hacia afuera. Si lo encuentro, me quedo con ese.
         for (Map<String, T> bloque : ambitos) {
             if (bloque.containsKey(nombre)) {
                 return bloque.get(nombre);

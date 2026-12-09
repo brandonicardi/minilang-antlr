@@ -4,6 +4,7 @@ import java.math.MathContext;
 import org.antlr.v4.runtime.Token;
 
 final class Interprete extends MiniLangBaseVisitor<Object> {
+    // Acá sí guardo el valor que tiene cada variable.
     private final TablaAmbitos<Object> valores = new TablaAmbitos<>();
     private final PrintStream salida;
 
@@ -42,6 +43,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
 
     @Override
     public Object visitMientras(MiniLangParser.MientrasContext nodo) {
+        // Si arranca en falso, el cuerpo hace cero vueltas.
         while ((Boolean) visit(nodo.expr())) {
             visit(nodo.bloque());
         }
@@ -73,6 +75,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
 
     @Override
     public Object visitRepetirHasta(MiniLangParser.RepetirHastaContext nodo) {
+        // En repeat-until, cuando la condición da true se corta.
         do {
             visit(nodo.bloque());
         } while (!(Boolean) visit(nodo.expr()));
@@ -81,6 +84,7 @@ final class Interprete extends MiniLangBaseVisitor<Object> {
 
     @Override
     public Object visitSeleccion(MiniLangParser.SeleccionContext nodo) {
+        // Evalúo el selector una vez y ejecuto el primer caso que coincide.
         Object selector = Literales.claveComparacion(visit(nodo.expr()));
         for (var caso : nodo.caso()) {
             if (selector.equals(Literales.valorEtiqueta(caso.etiqueta()))) {

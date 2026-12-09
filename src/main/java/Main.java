@@ -35,17 +35,20 @@ public final class Main {
     }
 
     static void ejecutar(String programa, PrintStream salida) {
+        // Primero separo el texto en tokens.
         var lexer = new MiniLangLexer(CharStreams.fromString(programa));
         lexer.removeErrorListeners();
         lexer.addErrorListener(new Detector("léxico"));
 
         var tokens = new CommonTokenStream(lexer);
         tokens.fill();
+        // Con los tokens, el parser arma el árbol.
         var parser = new MiniLangParser(tokens);
         parser.removeErrorListeners();
         parser.addErrorListener(new Detector("sintáctico"));
 
         var arbol = parser.programa();
+        // Mismo árbol, dos recorridos: primero reviso tipos y después ejecuto.
         new AnalisisSemantico().visit(arbol);
         new Interprete(salida).visit(arbol);
     }

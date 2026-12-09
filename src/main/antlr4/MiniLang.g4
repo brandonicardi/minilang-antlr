@@ -1,5 +1,6 @@
 grammar MiniLang;
 
+// Leo las sentencias hasta el final del archivo.
 programa : sentencia* EOF ;
 
 sentencia
@@ -23,6 +24,7 @@ porDefecto : 'default' ':' cuerpo ('break' ';')? ;
 etiqueta : signo='-'? literal ;
 tipo : 'int' | 'real' | 'string' | 'bool' ;
 
+// Por este orden, en 2 + 3 * 4 se agrupa primero 3 * 4.
 expr
     : '(' expr ')'                                 # Parentesis
     | op=('!'|'-') expr                            # Unaria
